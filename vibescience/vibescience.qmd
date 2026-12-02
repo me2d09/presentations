@@ -50,13 +50,14 @@ summary: |
 
 - **05/2026** an internal OpenAI model disproves the Erdős **unit distance conjecture** from 1946 ([Quanta 08/2026](https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/))
 - **10/2026** OpenAI: **quasi-Riemann hypothesis**, the zeros of ζ lie in 1/12 ≤ Re s ≤ 11/12; experts largely agree ([Quanta 10/2026](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/))
-- **11/2026** Levent Alpöge (Anthropic) with Claude: the **Riemann hypothesis** itself ([Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis))
-  - a Lean proof of **17 million lines**, ~6 weeks of work; the Lean FRO and Mathlib certified it the next day ([Lean blog 11/2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)), no human-readable version yet
-- **11/2026** Buckmaster and Alpöge with Claude and Codex: **Navier-Stokes** blows up without an external force; 600k lines of Lean, not yet independently checked ([GitHub](https://github.com/tristanbuckmaster/navier-stokes/), [TNW 11/2026](https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge))
+- **11/2026** Alpöge (Anthropic) with Claude: the **Riemann hypothesis** ([Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis))
+  - a Lean proof of **17 million lines** after ~6 weeks, certified by the Lean FRO and Mathlib the next day ([Lean blog 11/2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/))
+  - five days later shortened to **76k lines** (−99.5 %, [r/mathematics](https://www.reddit.com/r/mathematics/comments/1y5l48o/shorter_lean_proof_of_grh_995_reduced_from_17m/))
+- **11/2026** Buckmaster and Alpöge with Claude: **Navier-Stokes** blows up without an external force, not yet independently checked ([GitHub](https://github.com/tristanbuckmaster/navier-stokes/), [TNW 11/2026](https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge))
 
 . . .
 
-→ Nobody has read the Riemann proof: it is trusted because a **checker** accepted it. In our work the checker is tests, figures and git
+→ Nobody has read the proof, and nobody has to: a **test** (Lean) checks it. The same in physics: a result we can test is ideal, one we cannot test has to be examined in detail
 
 # From chat to agent
 
