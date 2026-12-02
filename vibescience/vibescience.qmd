@@ -350,7 +350,75 @@ Pitfalls:
 - A remote (GitLab MFF, GitHub) = backup and sharing with colleagues
 - Large data files do not belong in git → `.gitignore`, keep them on your data storage
 
+# Agentic work
+
+## Agents as a team {.smaller}
+
+An analogy: a group leader and PhD students
+
+- The **leader** (main session) splits the work and keeps the big picture
+- A **student** (subagent) gets a clear task, works in **its own context** and returns a summary
+- If you cannot state a task well, you cannot delegate it either
+
+::: columns
+:::: column
+
+**Worth it**
+
+- independent tasks (ten samples, the same analysis)
+- exploring that would flood the context (logs, a large folder)
+- several views on one thing (review)
+
+::::
+:::: column
+
+**Not worth it**
+
+- sequential steps (B needs the result of A)
+- small tasks - coordination costs more than the work
+- cost: an agent uses ~4× more tokens than chat, a multi-agent system ~15× ([Anthropic 2025](https://www.anthropic.com/engineering/multi-agent-research-system))
+
+::::
+:::
+
+# Safety
+
+## What to watch out for {.smaller}
+
+- **Where your data goes**: with Claude, what the agent reads is sent to Anthropic
+  - unpublished or sensitive data → e-INFRA models (Czech servers), Chimera Agent Sandbox in *Sensitive data* mode, or not at all
+- **Prompt injection**: instructions hidden in data (web pages, PDFs, AGENTS.md)
+  - the dangerous trio: private data + untrusted content + a way to communicate out
+- **Destructive commands**: Replit's agent deleted a production database (2025)
+  - → permissions, no `bypassPermissions`, raw data backed up, git as a safety net
+- **Secrets**: commits co-authored by Claude Code contain secrets ~2× more often than the GitHub average ([GitGuardian 2026](https://gitguardian.com/state-of-secrets-sprawl-report-2026))
+  - tokens and passwords in `.gitignore`, never in a prompt
+- **Hallucinated packages** ("slopsquatting"): 5 % (commercial models) to 22 % (open models) of suggested packages do not exist → an attacker registers them ([USENIX 2025](https://arxiv.org/abs/2406.10279))
+
 # Hands-on: fixing figures in a publication
+
+## Try it yourself {.smaller}
+
+1. Install Claude Code (or open the JupyterHub at e-INFRA / Chimera)
+2. Take a **copy** of one measurement you know well - you can tell when the result is wrong
+3. `git init`, `claude`, plan mode: *"Explain what is in this folder."*
+4. Let it reproduce a figure you have already made by hand
+5. Compare. Where did it differ, and who was right?
+
+. . .
+
+Then something you have been putting off: converting an old format, a batch of fifty files, a figure for a paper.
+
+## Links {.smaller}
+
+- [Claude Code - documentation](https://code.claude.com/docs) and [best practices](https://code.claude.com/docs/en/best-practices)
+- [Claude models](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [e-INFRA CZ - AI as a Service](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/introduction)
+- [Chimera (Charles University HPC) - agents in JupyterHub](https://www.hpc.cuni.cz/chimera/agentic-platforms/)
+- [AGENTS.md](https://agents.md/)
+- [glab - GitLab CLI](https://docs.gitlab.com/cli/)
+- [git worktree](https://git-scm.com/docs/git-worktree)
+- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 # GitLab for agents
 
@@ -406,91 +474,6 @@ git worktree remove ../vsm-fit
 - Careful: a worktree is a clean checkout - `.venv`, `.env` and downloaded data are missing
   - → a `.worktreeinclude` file, or run the setup again
 - One branch cannot be checked out in two worktrees at once
-
-# Agentic work
-
-## Agents as a team {.smaller}
-
-An analogy: a group leader and PhD students
-
-- The **leader** (main session) splits the work and keeps the big picture
-- A **student** (subagent) gets a clear task, works in **its own context** and returns a summary
-- If you cannot state a task well, you cannot delegate it either
-
-::: columns
-:::: column
-
-**Worth it**
-
-- independent tasks (ten samples, the same analysis)
-- exploring that would flood the context (logs, a large folder)
-- several views on one thing (review)
-
-::::
-:::: column
-
-**Not worth it**
-
-- sequential steps (B needs the result of A)
-- small tasks - coordination costs more than the work
-- cost: an agent uses ~4× more tokens than chat, a multi-agent system ~15× ([Anthropic 2025](https://www.anthropic.com/engineering/multi-agent-research-system))
-
-::::
-:::
-
-# Safety
-
-## What to watch out for {.smaller}
-
-- **Where your data goes**: with Claude, what the agent reads is sent to Anthropic
-  - unpublished or sensitive data → e-INFRA models (Czech servers), Chimera Agent Sandbox in *Sensitive data* mode, or not at all
-- **Prompt injection**: instructions hidden in data (web pages, PDFs, AGENTS.md)
-  - the dangerous trio: private data + untrusted content + a way to communicate out
-- **Destructive commands**: Replit's agent deleted a production database (2025)
-  - → permissions, no `bypassPermissions`, raw data backed up, git as a safety net
-- **Secrets**: commits co-authored by Claude Code contain secrets ~2× more often than the GitHub average ([GitGuardian 2026](https://gitguardian.com/state-of-secrets-sprawl-report-2026))
-  - tokens and passwords in `.gitignore`, never in a prompt
-- **Hallucinated packages** ("slopsquatting"): 5 % (commercial models) to 22 % (open models) of suggested packages do not exist → an attacker registers them ([USENIX 2025](https://arxiv.org/abs/2406.10279))
-
-# Hands-on
-
-## Demo: from a raw file to a figure {.smaller}
-
-1. A folder with raw data, `git init`, `claude`
-2. Plan mode: *"What is in data/? Explain the file format."*
-3. `/init` → CLAUDE.md; add the rules it could not know (units, what never to touch)
-4. *"Load the data and plot ..."* → script + figure
-5. *"Fit ... and test the fit on synthetic data first."*
-6. Look at the result, ask for a fix, `/rewind` once on purpose
-7. *"Commit."* → `git log`, the diff
-8. `/context`: what did the session cost?
-
-::: {.notes}
-TODO: choose the dataset and fill in the prompts. Candidate already in this repo: ../opendata/20240530_VCl3_HC_pulses.raw (PPMS heat capacity pulses with an instrument-specific header and a calibration file).
-:::
-
-## Try it yourself {.smaller}
-
-1. Install Claude Code (or open the JupyterHub at e-INFRA / Chimera)
-2. Take a **copy** of one measurement you know well - you can tell when the result is wrong
-3. `git init`, `claude`, plan mode: *"Explain what is in this folder."*
-4. Let it reproduce a figure you have already made by hand
-5. Compare. Where did it differ, and who was right?
-
-. . .
-
-Then something you have been putting off: converting an old format, a batch of fifty files, a figure for a paper.
-
-## Links {.smaller}
-
-- [Claude Code - documentation](https://code.claude.com/docs) and [best practices](https://code.claude.com/docs/en/best-practices)
-- [Claude models](https://platform.claude.com/docs/en/about-claude/models/overview)
-- [e-INFRA CZ - AI as a Service](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/introduction)
-- [Chimera (Charles University HPC) - agents in JupyterHub](https://www.hpc.cuni.cz/chimera/agentic-platforms/)
-- [AGENTS.md](https://agents.md/)
-- [glab - GitLab CLI](https://docs.gitlab.com/cli/)
-- [git worktree](https://git-scm.com/docs/git-worktree)
-- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 # Add-ons
 

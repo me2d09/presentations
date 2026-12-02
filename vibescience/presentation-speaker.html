@@ -859,11 +859,94 @@ flowchart LR
 <li>Large data files do not belong in git → <code>.gitignore</code>, keep them on your data storage</li>
 </ul>
 </section></section>
+<section>
+<section id="agentic-work" class="title-slide slide level1 center">
+<h1>Agentic work</h1>
+
+</section>
+<section id="agents-as-a-team" class="slide level2 smaller">
+<h2>Agents as a team</h2>
+<p>An analogy: a group leader and PhD students</p>
+<ul>
+<li>The <strong>leader</strong> (main session) splits the work and keeps the big picture</li>
+<li>A <strong>student</strong> (subagent) gets a clear task, works in <strong>its own context</strong> and returns a summary</li>
+<li>If you cannot state a task well, you cannot delegate it either</li>
+</ul>
+<div class="columns">
+<div class="column">
+<p><strong>Worth it</strong></p>
+<ul>
+<li>independent tasks (ten samples, the same analysis)</li>
+<li>exploring that would flood the context (logs, a large folder)</li>
+<li>several views on one thing (review)</li>
+</ul>
+</div><div class="column">
+<p><strong>Not worth it</strong></p>
+<ul>
+<li>sequential steps (B needs the result of A)</li>
+<li>small tasks - coordination costs more than the work</li>
+<li>cost: an agent uses ~4× more tokens than chat, a multi-agent system ~15× (<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 2025</a>)</li>
+</ul>
+</div></div>
+</section></section>
+<section>
+<section id="safety" class="title-slide slide level1 center">
+<h1>Safety</h1>
+
+</section>
+<section id="what-to-watch-out-for" class="slide level2 smaller">
+<h2>What to watch out for</h2>
+<ul>
+<li><strong>Where your data goes</strong>: with Claude, what the agent reads is sent to Anthropic
+<ul>
+<li>unpublished or sensitive data → e-INFRA models (Czech servers), Chimera Agent Sandbox in <em>Sensitive data</em> mode, or not at all</li>
+</ul></li>
+<li><strong>Prompt injection</strong>: instructions hidden in data (web pages, PDFs, AGENTS.md)
+<ul>
+<li>the dangerous trio: private data + untrusted content + a way to communicate out</li>
+</ul></li>
+<li><strong>Destructive commands</strong>: Replit’s agent deleted a production database (2025)
+<ul>
+<li>→ permissions, no <code>bypassPermissions</code>, raw data backed up, git as a safety net</li>
+</ul></li>
+<li><strong>Secrets</strong>: commits co-authored by Claude Code contain secrets ~2× more often than the GitHub average (<a href="https://gitguardian.com/state-of-secrets-sprawl-report-2026">GitGuardian 2026</a>)
+<ul>
+<li>tokens and passwords in <code>.gitignore</code>, never in a prompt</li>
+</ul></li>
+<li><strong>Hallucinated packages</strong> (“slopsquatting”): 5 % (commercial models) to 22 % (open models) of suggested packages do not exist → an attacker registers them (<a href="https://arxiv.org/abs/2406.10279">USENIX 2025</a>)</li>
+</ul>
+</section></section>
+<section>
 <section id="hands-on-fixing-figures-in-a-publication" class="title-slide slide level1 center">
 <h1>Hands-on: fixing figures in a publication</h1>
 
 </section>
-
+<section id="try-it-yourself" class="slide level2 smaller">
+<h2>Try it yourself</h2>
+<ol type="1">
+<li>Install Claude Code (or open the JupyterHub at e-INFRA / Chimera)</li>
+<li>Take a <strong>copy</strong> of one measurement you know well - you can tell when the result is wrong</li>
+<li><code>git init</code>, <code>claude</code>, plan mode: <em>“Explain what is in this folder.”</em></li>
+<li>Let it reproduce a figure you have already made by hand</li>
+<li>Compare. Where did it differ, and who was right?</li>
+</ol>
+<div class="fragment">
+<p>Then something you have been putting off: converting an old format, a batch of fifty files, a figure for a paper.</p>
+</div>
+</section>
+<section id="links" class="slide level2 smaller">
+<h2>Links</h2>
+<ul>
+<li><a href="https://code.claude.com/docs">Claude Code - documentation</a> and <a href="https://code.claude.com/docs/en/best-practices">best practices</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude models</a></li>
+<li><a href="https://docs.cerit-sc.cz/en/docs/ai-as-a-service/introduction">e-INFRA CZ - AI as a Service</a></li>
+<li><a href="https://www.hpc.cuni.cz/chimera/agentic-platforms/">Chimera (Charles University HPC) - agents in JupyterHub</a></li>
+<li><a href="https://agents.md/">AGENTS.md</a></li>
+<li><a href="https://docs.gitlab.com/cli/">glab - GitLab CLI</a></li>
+<li><a href="https://git-scm.com/docs/git-worktree">git worktree</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></li>
+</ul>
+</section></section>
 <section>
 <section id="gitlab-for-agents" class="title-slide slide level1 center">
 <h1>GitLab for agents</h1>
@@ -932,120 +1015,6 @@ flowchart LR
 <li>→ a <code>.worktreeinclude</code> file, or run the setup again</li>
 </ul></li>
 <li>One branch cannot be checked out in two worktrees at once</li>
-</ul>
-</section></section>
-<section>
-<section id="agentic-work" class="title-slide slide level1 center">
-<h1>Agentic work</h1>
-
-</section>
-<section id="agents-as-a-team" class="slide level2 smaller">
-<h2>Agents as a team</h2>
-<p>An analogy: a group leader and PhD students</p>
-<ul>
-<li>The <strong>leader</strong> (main session) splits the work and keeps the big picture</li>
-<li>A <strong>student</strong> (subagent) gets a clear task, works in <strong>its own context</strong> and returns a summary</li>
-<li>If you cannot state a task well, you cannot delegate it either</li>
-</ul>
-<div class="columns">
-<div class="column">
-<p><strong>Worth it</strong></p>
-<ul>
-<li>independent tasks (ten samples, the same analysis)</li>
-<li>exploring that would flood the context (logs, a large folder)</li>
-<li>several views on one thing (review)</li>
-</ul>
-</div><div class="column">
-<p><strong>Not worth it</strong></p>
-<ul>
-<li>sequential steps (B needs the result of A)</li>
-<li>small tasks - coordination costs more than the work</li>
-<li>cost: an agent uses ~4× more tokens than chat, a multi-agent system ~15× (<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 2025</a>)</li>
-</ul>
-</div></div>
-</section></section>
-<section>
-<section id="safety" class="title-slide slide level1 center">
-<h1>Safety</h1>
-
-</section>
-<section id="what-to-watch-out-for" class="slide level2 smaller">
-<h2>What to watch out for</h2>
-<ul>
-<li><strong>Where your data goes</strong>: with Claude, what the agent reads is sent to Anthropic
-<ul>
-<li>unpublished or sensitive data → e-INFRA models (Czech servers), Chimera Agent Sandbox in <em>Sensitive data</em> mode, or not at all</li>
-</ul></li>
-<li><strong>Prompt injection</strong>: instructions hidden in data (web pages, PDFs, AGENTS.md)
-<ul>
-<li>the dangerous trio: private data + untrusted content + a way to communicate out</li>
-</ul></li>
-<li><strong>Destructive commands</strong>: Replit’s agent deleted a production database (2025)
-<ul>
-<li>→ permissions, no <code>bypassPermissions</code>, raw data backed up, git as a safety net</li>
-</ul></li>
-<li><strong>Secrets</strong>: commits co-authored by Claude Code contain secrets ~2× more often than the GitHub average (<a href="https://gitguardian.com/state-of-secrets-sprawl-report-2026">GitGuardian 2026</a>)
-<ul>
-<li>tokens and passwords in <code>.gitignore</code>, never in a prompt</li>
-</ul></li>
-<li><strong>Hallucinated packages</strong> (“slopsquatting”): 5 % (commercial models) to 22 % (open models) of suggested packages do not exist → an attacker registers them (<a href="https://arxiv.org/abs/2406.10279">USENIX 2025</a>)</li>
-</ul>
-</section></section>
-<section>
-<section id="hands-on" class="title-slide slide level1 center">
-<h1>Hands-on</h1>
-
-</section>
-<section id="demo-from-a-raw-file-to-a-figure" class="slide level2 smaller">
-<h2>Demo: from a raw file to a figure</h2>
-<ol type="1">
-<li>A folder with raw data, <code>git init</code>, <code>claude</code></li>
-<li>Plan mode: <em>“What is in data/? Explain the file format.”</em></li>
-<li><code>/init</code> → CLAUDE.md; add the rules it could not know (units, what never to touch)</li>
-<li><em>“Load the data and plot …”</em> → script + figure</li>
-<li><em>“Fit … and test the fit on synthetic data first.”</em></li>
-<li>Look at the result, ask for a fix, <code>/rewind</code> once on purpose</li>
-<li><em>“Commit.”</em> → <code>git log</code>, the diff</li>
-<li><code>/context</code>: what did the session cost?</li>
-</ol>
-<aside class="notes">
-<p>TODO: choose the dataset and fill in the prompts. Candidate already in this repo: ../opendata/20240530_VCl3_HC_pulses.raw (PPMS heat capacity pulses with an instrument-specific header and a calibration file).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="try-it-yourself" class="slide level2 smaller">
-<h2>Try it yourself</h2>
-<ol type="1">
-<li>Install Claude Code (or open the JupyterHub at e-INFRA / Chimera)</li>
-<li>Take a <strong>copy</strong> of one measurement you know well - you can tell when the result is wrong</li>
-<li><code>git init</code>, <code>claude</code>, plan mode: <em>“Explain what is in this folder.”</em></li>
-<li>Let it reproduce a figure you have already made by hand</li>
-<li>Compare. Where did it differ, and who was right?</li>
-</ol>
-<div class="fragment">
-<p>Then something you have been putting off: converting an old format, a batch of fifty files, a figure for a paper.</p>
-</div>
-</section>
-<section id="links" class="slide level2 smaller">
-<h2>Links</h2>
-<ul>
-<li><a href="https://code.claude.com/docs">Claude Code - documentation</a> and <a href="https://code.claude.com/docs/en/best-practices">best practices</a></li>
-<li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude models</a></li>
-<li><a href="https://docs.cerit-sc.cz/en/docs/ai-as-a-service/introduction">e-INFRA CZ - AI as a Service</a></li>
-<li><a href="https://www.hpc.cuni.cz/chimera/agentic-platforms/">Chimera (Charles University HPC) - agents in JupyterHub</a></li>
-<li><a href="https://agents.md/">AGENTS.md</a></li>
-<li><a href="https://docs.gitlab.com/cli/">glab - GitLab CLI</a></li>
-<li><a href="https://git-scm.com/docs/git-worktree">git worktree</a></li>
-<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></li>
 </ul>
 </section></section>
 <section>
