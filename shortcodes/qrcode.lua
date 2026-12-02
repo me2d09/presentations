@@ -1,8 +1,8 @@
--- Shortcode {{< qrcode URL [size=450] >}}: QR kód jako SVG vykreslené v prohlížeči
--- (qrcode-generator 1.4.4, MIT), takže se po změně adresy nemusí přegenerovávat obrázky.
--- Mimo HTML formáty (ipynb, pdf) se místo QR kódu vloží jen odkaz.
+-- Shortcode {{< qrcode URL [size=450] >}}: QR code as an SVG drawn in the browser
+-- (qrcode-generator 1.4.4, MIT), so no image has to be regenerated when the URL changes.
+-- Outside HTML formats (ipynb, pdf) a plain link is inserted instead of the QR code.
 --
--- Lekce ho načte ve front matteru:
+-- A talk loads it in its front matter:
 --   shortcodes:
 --     - ../shortcodes/qrcode.lua
 
