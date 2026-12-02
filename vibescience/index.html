@@ -226,7 +226,7 @@ flowchart LR
 <li><strong>Claude subscription</strong> (Pro, Max or a seat in a Team) → account at <a href="https://claude.ai">claude.ai</a></li>
 <li>Claude Code: <code>claude</code> in a terminal → <code>/login</code> (sign in through the browser)</li>
 <li>Limits: rolling 5-hour and weekly windows, <code>/usage</code> shows where you stand</li>
-<li>Without a subscription: free models for academics (e-INFRA CZ, Chimera) - later</li>
+<li>Without a subscription: free models for academics (e-INFRA CZ, Chimera) - see Add-ons</li>
 </ul>
 <section id="installation" class="level3">
 <h3 class="anchored" data-anchor-id="installation">Installation</h3>
@@ -335,34 +335,6 @@ flowchart LR
 <li>For data: let the agent read a <strong>sample</strong> and write a script for the rest - do not load 100 MB of numbers into the context</li>
 </ul>
 </section>
-<section id="free-for-academics" class="level2 smaller">
-<h2 class="smaller anchored" data-anchor-id="free-for-academics">Free for academics</h2>
-<div class="columns">
-<div class="column">
-<p><strong>e-INFRA CZ</strong></p>
-<ul>
-<li>open models (Qwen, DeepSeek, GLM, Kimi) on Czech servers</li>
-<li>prompts are not logged and not used for training</li>
-<li>Claude Code can use them: <a href="https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-integration">setup</a> (see appendix)</li>
-<li>no installation: <a href="https://hub.cloud.e-infra.cz/">hub.cloud.e-infra.cz</a> → image <strong>DataScience NB</strong> with the <strong>AI</strong> badge → <code>claude</code> in the terminal</li>
-<li>− shared capacity, tool calling is less reliable, no web search in Claude Code</li>
-</ul>
-</div><div class="column">
-<p><strong>Chimera (Charles University HPC)</strong></p>
-<ul>
-<li>JupyterHub <a href="https://hpc.troja.mff.cuni.cz:8000/">hpc.troja.mff.cuni.cz:8000</a>, CAS login</li>
-<li>tile <strong>Agentic Platforms</strong>:
-<ul>
-<li><strong>OpenCode</strong>: open-source agent on the university LLM gateway</li>
-<li><strong>Agent Sandbox</strong>: Claude Code, Codex, OpenCode in an isolated container</li>
-</ul></li>
-<li>sensitive data → Agent Sandbox in <em>Sensitive data</em> mode</li>
-<li><a href="https://www.hpc.cuni.cz/chimera/agentic-platforms/">guide</a></li>
-</ul>
-</div>
-</div>
-<p><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index</a> (10/2026): Claude Opus 5.5 <strong>58</strong>, GPT-6 Astra 53, DeepSeek V4.1 Flash 45, GLM 5.3 45, Kimi K3 44</p>
-</section>
 </section>
 <section id="claude-code" class="level1">
 <h1>Claude Code</h1>
@@ -373,63 +345,13 @@ flowchart LR
 <li><strong>Plan mode</strong>: plan first, then work</li>
 <li><strong>Checkpoints</strong>: <code>Esc Esc</code> or <code>/rewind</code> restores the conversation and the files</li>
 <li><strong>Code review</strong>: <code>/code-review</code>, <code>/security-review</code></li>
-<li><strong>Memory</strong>: CLAUDE.md / AGENTS.md, automatic memory between sessions</li>
+<li><strong>AGENTS.md</strong> (Claude’s own name: CLAUDE.md): a plain text file in the project folder with instructions for the agent - what the project is, how to run it, what it must not touch; read at the start of every session</li>
+<li><strong>Memory</strong>: notes Claude keeps for itself between sessions</li>
 <li><strong>Subagents</strong>, background sessions, <strong>worktrees</strong></li>
 <li><strong>Extensions</strong>: MCP (more tools and data sources), skills (your own <code>/commands</code>), hooks, plugins</li>
 <li><strong>Automation</strong>: <code>claude -p "..."</code> in scripts, GitLab CI/CD</li>
 <li>Everywhere: terminal, VS Code, desktop, web <a href="https://claude.ai/code">claude.ai/code</a>, mobile</li>
 </ul>
-</section>
-<section id="controls" class="level2 smaller">
-<h2 class="smaller anchored" data-anchor-id="controls">Controls</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-measurement</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li>write in plain language (Czech works too); <code>@file.dat</code> adds a file to the context</li>
-<li><strong>Esc</strong> interrupts the work, <strong>Esc Esc</strong> goes back</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 83%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>command</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/init</code></td>
-<td>creates <code>CLAUDE.md</code> - a description of the project for the AI</td>
-</tr>
-<tr class="even">
-<td><code>/clear</code>, <code>/compact</code>, <code>/context</code></td>
-<td>context management</td>
-</tr>
-<tr class="odd">
-<td><code>/model</code>, <code>/effort</code></td>
-<td>choice of model and effort</td>
-</tr>
-<tr class="even">
-<td><code>/usage</code></td>
-<td>consumption and limits</td>
-</tr>
-<tr class="odd">
-<td><code>/rewind</code></td>
-<td>return to a checkpoint</td>
-</tr>
-<tr class="even">
-<td><code>/code-review</code></td>
-<td>review of the changes</td>
-</tr>
-<tr class="odd">
-<td><code>/help</code></td>
-<td>help</td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="permission-modes" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="permission-modes">Permission modes</h2>
@@ -473,18 +395,6 @@ flowchart LR
 <li>Checkpoints only cover file edits made by Claude, not shell commands → <strong>git is still your safety net</strong></li>
 </ul>
 </section>
-<section id="code-review" class="level2 smaller">
-<h2 class="smaller anchored" data-anchor-id="code-review">Code review</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span>                 <span class="co"># review the changes on the current branch</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span> high <span class="at">--fix</span>      <span class="co"># more thorough, and fix the findings right away</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span> <span class="at">--comment</span>       <span class="co"># post the result as a comment in the GitLab MR (via glab)</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">/security-review</span>             <span class="co"># security holes in the diff against origin</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">/simplify</span>                    <span class="co"># code clean-up (does not look for bugs)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li><strong>Writer / reviewer</strong>: one session writes, a second one with a clean context reviews</li>
-<li>AI review is another pair of eyes, not a replacement for reading the code yourself</li>
-</ul>
-</section>
 </section>
 <section id="working-with-data" class="level1">
 <h1>Working with data</h1>
@@ -505,31 +415,31 @@ flowchart LR
 <li><code>results/</code> can always be regenerated from <code>data/</code> + <code>src/</code></li>
 </ul>
 </div><div class="column" style="width:58%;">
-<div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># CLAUDE.md</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Project</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Curie-Weiss fit of VSM data (Python 3.12, uv).</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>src/   data loading, unit conversion, fit</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>data/  raw data - DO NOT MODIFY</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Commands</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Install: <span class="in">`uv sync`</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Tests: <span class="in">`uv run pytest -q`</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Report: <span class="in">`uv run python src/report.py`</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conventions</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SI only inside; convert on load</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  (emu → A·m², Oe → A/m)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every new fit has a test on synthetic data</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  with known parameters</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Git</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work on a branch <span class="in">`agent/&lt;topic&gt;`</span>, never</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  commit to master</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Done = tests pass + <span class="in">`glab mr create --fill --draft`</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Never</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>delete or edit data/, <span class="in">`git push --force`</span>,</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="in">`git reset --hard`</span>, commit tokens</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># CLAUDE.md</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Project</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Curie-Weiss fit of VSM data (Python 3.12, uv).</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>src/   data loading, unit conversion, fit</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>data/  raw data - DO NOT MODIFY</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Commands</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Install: <span class="in">`uv sync`</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Tests: <span class="in">`uv run pytest -q`</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Report: <span class="in">`uv run python src/report.py`</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conventions</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SI only inside; convert on load</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  (emu → A·m², Oe → A/m)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every new fit has a test on synthetic data</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  with known parameters</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Git</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work on a branch <span class="in">`agent/&lt;topic&gt;`</span>, never</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  commit to master</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Done = tests pass + <span class="in">`glab mr create --fill --draft`</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Never</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>delete or edit data/, <span class="in">`git push --force`</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="in">`git reset --hard`</span>, commit tokens</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 </section>
@@ -691,11 +601,11 @@ flowchart LR
 </section>
 <section id="glab-gitlab-from-the-command-line" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="glab-gitlab-from-the-command-line">glab: GitLab from the command line</h2>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> auth login <span class="at">--hostname</span> gitlab.mff.cuni.cz   <span class="co"># sign in</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr create <span class="at">--fill</span> <span class="at">--draft</span>    <span class="co"># pushes the branch and opens a draft MR</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr view <span class="at">-c</span>                  <span class="co"># the MR including comments</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> ci status <span class="at">--wait</span>            <span class="co"># waits for the pipeline result</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr note <span class="at">-m</span> <span class="st">"..."</span>            <span class="co"># comment in the MR</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> auth login <span class="at">--hostname</span> gitlab.mff.cuni.cz   <span class="co"># sign in</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr create <span class="at">--fill</span> <span class="at">--draft</span>    <span class="co"># pushes the branch and opens a draft MR</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr view <span class="at">-c</span>                  <span class="co"># the MR including comments</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> ci status <span class="at">--wait</span>            <span class="co"># waits for the pipeline result</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">glab</span> mr note <span class="at">-m</span> <span class="st">"..."</span>            <span class="co"># comment in the MR</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li>The agent handles the whole cycle itself: branch → commit → MR → waits for CI → fixes → review</li>
 <li>In AGENTS.md: <em>“Done = tests pass and a draft MR is open”</em></li>
@@ -709,10 +619,10 @@ flowchart LR
 <li>The problem: two agents in the same folder overwrite each other’s files</li>
 <li><code>git worktree</code>: several working directories, each on a different branch, one shared history (<code>.git</code>)</li>
 </ul>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> agent/fit  ../vsm-fit  master</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> agent/plot ../vsm-plot master</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove ../vsm-fit</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> agent/fit  ../vsm-fit  master</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> agent/plot ../vsm-plot master</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove ../vsm-fit</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li>Claude Code: <code>claude -w fit</code> → <code>.claude/worktrees/fit/</code> on the branch <code>worktree-fit</code></li>
 <li>Careful: a worktree is a clean checkout - <code>.venv</code>, <code>.env</code> and downloaded data are missing
@@ -821,8 +731,71 @@ flowchart LR
 </ul>
 </section>
 </section>
-<section id="appendix" class="level1">
-<h1>Appendix</h1>
+<section id="add-ons" class="level1">
+<h1>Add-ons</h1>
+<section id="controls" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="controls">Controls</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-measurement</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>write in plain language (Czech works too); <code>@file.dat</code> adds a file to the context</li>
+<li><strong>Esc</strong> interrupts the work, <strong>Esc Esc</strong> goes back</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 83%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>command</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/init</code></td>
+<td>creates <code>CLAUDE.md</code> - a description of the project for the AI</td>
+</tr>
+<tr class="even">
+<td><code>/clear</code>, <code>/compact</code>, <code>/context</code></td>
+<td>context management</td>
+</tr>
+<tr class="odd">
+<td><code>/model</code>, <code>/effort</code></td>
+<td>choice of model and effort</td>
+</tr>
+<tr class="even">
+<td><code>/usage</code></td>
+<td>consumption and limits</td>
+</tr>
+<tr class="odd">
+<td><code>/rewind</code></td>
+<td>return to a checkpoint</td>
+</tr>
+<tr class="even">
+<td><code>/code-review</code></td>
+<td>review of the changes</td>
+</tr>
+<tr class="odd">
+<td><code>/help</code></td>
+<td>help</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="code-review" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="code-review">Code review</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span>                 <span class="co"># review the changes on the current branch</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span> high <span class="at">--fix</span>      <span class="co"># more thorough, and fix the findings right away</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/code-review</span> <span class="at">--comment</span>       <span class="co"># post the result as a comment in the GitLab MR (via glab)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">/security-review</span>             <span class="co"># security holes in the diff against origin</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">/simplify</span>                    <span class="co"># code clean-up (does not look for bugs)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><strong>Writer / reviewer</strong>: one session writes, a second one with a clean context reviews</li>
+<li>AI review is another pair of eyes, not a replacement for reading the code yourself</li>
+</ul>
+</section>
 <section id="claude-vs.-chatgpt" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="claude-vs.-chatgpt">Claude vs.&nbsp;ChatGPT</h2>
 <table class="caption-top table">
@@ -862,6 +835,34 @@ flowchart LR
 <li>What ChatGPT does better: <strong>images</strong> (Claude generates none), <strong>voice</strong>, a faster and cheaper agent</li>
 <li><strong>The best benchmark is your own task</strong></li>
 </ul>
+</section>
+<section id="free-for-academics" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="free-for-academics">Free for academics</h2>
+<div class="columns">
+<div class="column">
+<p><strong>e-INFRA CZ</strong></p>
+<ul>
+<li>open models (Qwen, DeepSeek, GLM, Kimi) on Czech servers</li>
+<li>prompts are not logged and not used for training</li>
+<li>Claude Code can use them: <a href="https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-integration">setup</a> (next slide)</li>
+<li>no installation: <a href="https://hub.cloud.e-infra.cz/">hub.cloud.e-infra.cz</a> → image <strong>DataScience NB</strong> with the <strong>AI</strong> badge → <code>claude</code> in the terminal</li>
+<li>− shared capacity, tool calling is less reliable, no web search in Claude Code</li>
+</ul>
+</div><div class="column">
+<p><strong>Chimera (Charles University HPC)</strong></p>
+<ul>
+<li>JupyterHub <a href="https://hpc.troja.mff.cuni.cz:8000/">hpc.troja.mff.cuni.cz:8000</a>, CAS login</li>
+<li>tile <strong>Agentic Platforms</strong>:
+<ul>
+<li><strong>OpenCode</strong>: open-source agent on the university LLM gateway</li>
+<li><strong>Agent Sandbox</strong>: Claude Code, Codex, OpenCode in an isolated container</li>
+</ul></li>
+<li>sensitive data → Agent Sandbox in <em>Sensitive data</em> mode</li>
+<li><a href="https://www.hpc.cuni.cz/chimera/agentic-platforms/">guide</a></li>
+</ul>
+</div>
+</div>
+<p><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index</a> (10/2026): Claude Opus 5.5 <strong>58</strong>, GPT-6 Astra 53, DeepSeek V4.1 Flash 45, GLM 5.3 45, Kimi K3 44</p>
 </section>
 <section id="claude-code-e-infra-cz" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="claude-code-e-infra-cz">Claude Code + e-INFRA CZ</h2>

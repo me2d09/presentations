@@ -112,7 +112,7 @@ flowchart LR
 - **Claude subscription** (Pro, Max or a seat in a Team) → account at [claude.ai](https://claude.ai)
 - Claude Code: `claude` in a terminal → `/login` (sign in through the browser)
 - Limits: rolling 5-hour and weekly windows, `/usage` shows where you stand
-- Without a subscription: free models for academics (e-INFRA CZ, Chimera) - later
+- Without a subscription: free models for academics (e-INFRA CZ, Chimera) - see Add-ons
 
 ### Installation
 
@@ -156,36 +156,6 @@ irm https://claude.ai/install.ps1 | iex
 
 - For data: let the agent read a **sample** and write a script for the rest - do not load 100 MB of numbers into the context
 
-## Free for academics {.smaller}
-
-::: columns
-:::: column
-
-**e-INFRA CZ**
-
-- open models (Qwen, DeepSeek, GLM, Kimi) on Czech servers
-- prompts are not logged and not used for training
-- Claude Code can use them: [setup](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-integration) (see appendix)
-- no installation: [hub.cloud.e-infra.cz](https://hub.cloud.e-infra.cz/) → image **DataScience NB** with the **AI** badge → `claude` in the terminal
-- − shared capacity, tool calling is less reliable, no web search in Claude Code
-
-::::
-:::: column
-
-**Chimera (Charles University HPC)**
-
-- JupyterHub [hpc.troja.mff.cuni.cz:8000](https://hpc.troja.mff.cuni.cz:8000/), CAS login
-- tile **Agentic Platforms**:
-  - **OpenCode**: open-source agent on the university LLM gateway
-  - **Agent Sandbox**: Claude Code, Codex, OpenCode in an isolated container
-- sensitive data → Agent Sandbox in *Sensitive data* mode
-- [guide](https://www.hpc.cuni.cz/chimera/agentic-platforms/)
-
-::::
-:::
-
-[Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) (10/2026): Claude Opus 5.5 **58**, GPT-6 Astra 53, DeepSeek V4.1 Flash 45, GLM 5.3 45, Kimi K3 44
-
 # Claude Code
 
 ## More than chat {.smaller}
@@ -194,31 +164,12 @@ irm https://claude.ai/install.ps1 | iex
 - **Plan mode**: plan first, then work
 - **Checkpoints**: `Esc Esc` or `/rewind` restores the conversation and the files
 - **Code review**: `/code-review`, `/security-review`
-- **Memory**: CLAUDE.md / AGENTS.md, automatic memory between sessions
+- **AGENTS.md** (Claude's own name: CLAUDE.md): a plain text file in the project folder with instructions for the agent - what the project is, how to run it, what it must not touch; read at the start of every session
+- **Memory**: notes Claude keeps for itself between sessions
 - **Subagents**, background sessions, **worktrees**
 - **Extensions**: MCP (more tools and data sources), skills (your own `/commands`), hooks, plugins
 - **Automation**: `claude -p "..."` in scripts, GitLab CI/CD
 - Everywhere: terminal, VS Code, desktop, web [claude.ai/code](https://claude.ai/code), mobile
-
-## Controls {.smaller}
-
-```{.bash}
-cd my-measurement
-claude
-```
-
-- write in plain language (Czech works too); `@file.dat` adds a file to the context
-- **Esc** interrupts the work, **Esc Esc** goes back
-
-| command | |
-|---------|----------------------------------------------|
-| `/init` | creates `CLAUDE.md` - a description of the project for the AI |
-| `/clear`, `/compact`, `/context` | context management |
-| `/model`, `/effort` | choice of model and effort |
-| `/usage` | consumption and limits |
-| `/rewind` | return to a checkpoint |
-| `/code-review` | review of the changes |
-| `/help` | help |
 
 ## Permission modes {.smaller}
 
@@ -234,19 +185,6 @@ claude
 
 - Permanent rules: `permissions.allow` / `permissions.deny` in `.claude/settings.json`
 - Checkpoints only cover file edits made by Claude, not shell commands → **git is still your safety net**
-
-## Code review {.smaller}
-
-```{.bash}
-/code-review                 # review the changes on the current branch
-/code-review high --fix      # more thorough, and fix the findings right away
-/code-review --comment       # post the result as a comment in the GitLab MR (via glab)
-/security-review             # security holes in the diff against origin
-/simplify                    # code clean-up (does not look for bugs)
-```
-
-- **Writer / reviewer**: one session writes, a second one with a clean context reviews
-- AI review is another pair of eyes, not a replacement for reading the code yourself
 
 # Working with data
 
@@ -560,7 +498,40 @@ Then something you have been putting off: converting an old format, a batch of f
 - [git worktree](https://git-scm.com/docs/git-worktree)
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
-# Appendix
+# Add-ons
+
+## Controls {.smaller}
+
+```{.bash}
+cd my-measurement
+claude
+```
+
+- write in plain language (Czech works too); `@file.dat` adds a file to the context
+- **Esc** interrupts the work, **Esc Esc** goes back
+
+| command | |
+|---------|----------------------------------------------|
+| `/init` | creates `CLAUDE.md` - a description of the project for the AI |
+| `/clear`, `/compact`, `/context` | context management |
+| `/model`, `/effort` | choice of model and effort |
+| `/usage` | consumption and limits |
+| `/rewind` | return to a checkpoint |
+| `/code-review` | review of the changes |
+| `/help` | help |
+
+## Code review {.smaller}
+
+```{.bash}
+/code-review                 # review the changes on the current branch
+/code-review high --fix      # more thorough, and fix the findings right away
+/code-review --comment       # post the result as a comment in the GitLab MR (via glab)
+/security-review             # security holes in the diff against origin
+/simplify                    # code clean-up (does not look for bugs)
+```
+
+- **Writer / reviewer**: one session writes, a second one with a clean context reviews
+- AI review is another pair of eyes, not a replacement for reading the code yourself
 
 ## Claude vs. ChatGPT {.smaller}
 
@@ -575,6 +546,36 @@ Then something you have been putting off: converting an old format, a batch of f
 - [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-codex): Claude Code + Opus 5.5 **62** points, $11.42 and 1 h per task; Codex + GPT-6 Astra 55 points, $7.04 and 25 min
 - What ChatGPT does better: **images** (Claude generates none), **voice**, a faster and cheaper agent
 - **The best benchmark is your own task**
+
+## Free for academics {.smaller}
+
+::: columns
+:::: column
+
+**e-INFRA CZ**
+
+- open models (Qwen, DeepSeek, GLM, Kimi) on Czech servers
+- prompts are not logged and not used for training
+- Claude Code can use them: [setup](https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-integration) (next slide)
+- no installation: [hub.cloud.e-infra.cz](https://hub.cloud.e-infra.cz/) → image **DataScience NB** with the **AI** badge → `claude` in the terminal
+- − shared capacity, tool calling is less reliable, no web search in Claude Code
+
+::::
+:::: column
+
+**Chimera (Charles University HPC)**
+
+- JupyterHub [hpc.troja.mff.cuni.cz:8000](https://hpc.troja.mff.cuni.cz:8000/), CAS login
+- tile **Agentic Platforms**:
+  - **OpenCode**: open-source agent on the university LLM gateway
+  - **Agent Sandbox**: Claude Code, Codex, OpenCode in an isolated container
+- sensitive data → Agent Sandbox in *Sensitive data* mode
+- [guide](https://www.hpc.cuni.cz/chimera/agentic-platforms/)
+
+::::
+:::
+
+[Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) (10/2026): Claude Opus 5.5 **58**, GPT-6 Astra 53, DeepSeek V4.1 Flash 45, GLM 5.3 45, Kimi K3 44
 
 ## Claude Code + e-INFRA CZ {.smaller}
 
