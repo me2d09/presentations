@@ -65,7 +65,7 @@ summary: |
 
 ```{mermaid}
 %%| echo: false
-%%{init: {"flowchart": {"htmlLabels": false}, "themeCSS": ".edgeLabel rect { opacity: 1 !important; }"}}%%
+%%{init: {"flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "28px"}, "themeCSS": ".edgeLabel rect { opacity: 1 !important; }"}}%%
 flowchart LR
   U([Task]) --> M[Model: what next?]
   M -->|calls a tool| T[Tool: read / edit / run]
@@ -127,19 +127,18 @@ irm https://claude.ai/install.ps1 | iex
 - or the [Claude Code extension for VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - on Windows, [Git for Windows](https://git-scm.com/downloads/win) is recommended (Claude then uses bash)
 
-## Current models (October 2026) {.smaller}
+## Current models (November 2026) {.smaller}
 
-| Model | Good for | Speed | Price ($ / 1M tokens, input / output) |
-|-------|----------|-------|------|
-| **Fable 5.1** | the hardest reasoning, agentic work lasting hours | slow | 10 / 50 |
+| Model | Good for | Speed | $ / 1M tokens (in / out) |
+|------------|--------------------------------|--------|----------------|
+| **Fable 5.2** | the hardest reasoning, agentic work lasting hours | medium | 8 / 40 |
 | **Opus 5.5** | long agentic work, the default choice | medium | 4 / 20 |
 | **Sonnet 5.5** | best ratio of speed and intelligence | fast | 2 / 10 |
 | **Haiku 5.5** | classification, data extraction, large volumes | fastest | from 0.10 / 0.50 |
 
-- All of them: **1M token** context window, output up to 128k tokens
+- All of them: **1M token** context window, output up to 128k tokens ([platform.claude.com, 11/2026](https://platform.claude.com/docs/en/about-claude/models/overview))
 - Input: text, images, PDF. Output: **text only** (and therefore code, HTML, SVG, plots through code)
 - In Claude Code: `/model` switches the model, `/effort` sets how hard it thinks
-- Source: [platform.claude.com - models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Context window {.smaller}
 

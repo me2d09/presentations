@@ -174,7 +174,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<pre class="mermaid mermaid-js">%%{init: {"flowchart": {"htmlLabels": false}, "themeCSS": ".edgeLabel rect { opacity: 1 !important; }"}}%%
+<pre class="mermaid mermaid-js">%%{init: {"flowchart": {"htmlLabels": false}, "themeVariables": {"fontSize": "28px"}, "themeCSS": ".edgeLabel rect { opacity: 1 !important; }"}}%%
 flowchart LR
   U([Task]) --&gt; M[Model: what next?]
   M --&gt;|calls a tool| T[Tool: read / edit / run]
@@ -241,29 +241,29 @@ flowchart LR
 </ul>
 </section>
 </section>
-<section id="current-models-october-2026" class="level2 smaller">
-<h2 class="smaller anchored" data-anchor-id="current-models-october-2026">Current models (October 2026)</h2>
+<section id="current-models-november-2026" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="current-models-november-2026">Current models (November 2026)</h2>
 <table class="caption-top table">
 <colgroup>
+<col style="width: 17%">
+<col style="width: 47%">
+<col style="width: 11%">
 <col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 23%">
-<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Model</th>
 <th>Good for</th>
 <th>Speed</th>
-<th>Price ($ / 1M tokens, input / output)</th>
+<th>$ / 1M tokens (in / out)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Fable 5.1</strong></td>
+<td><strong>Fable 5.2</strong></td>
 <td>the hardest reasoning, agentic work lasting hours</td>
-<td>slow</td>
-<td>10 / 50</td>
+<td>medium</td>
+<td>8 / 40</td>
 </tr>
 <tr class="even">
 <td><strong>Opus 5.5</strong></td>
@@ -286,10 +286,9 @@ flowchart LR
 </tbody>
 </table>
 <ul>
-<li>All of them: <strong>1M token</strong> context window, output up to 128k tokens</li>
+<li>All of them: <strong>1M token</strong> context window, output up to 128k tokens (<a href="https://platform.claude.com/docs/en/about-claude/models/overview">platform.claude.com, 11/2026</a>)</li>
 <li>Input: text, images, PDF. Output: <strong>text only</strong> (and therefore code, HTML, SVG, plots through code)</li>
 <li>In Claude Code: <code>/model</code> switches the model, <code>/effort</code> sets how hard it thinks</li>
-<li>Source: <a href="https://platform.claude.com/docs/en/about-claude/models/overview">platform.claude.com - models overview</a></li>
 </ul>
 </section>
 <section id="context-window" class="level2 smaller">
