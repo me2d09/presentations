@@ -261,14 +261,6 @@ Curie-Weiss fit of VSM data (Python 3.12, uv).
 4. **Verify**: look at the figure and the numbers yourself
 5. **Commit**: commit + merge request, go through the diff
 
-. . .
-
-- If the change fits in one sentence → skip the plan
-- `/code-review` is often not needed: it goes deep (takes time, costs tokens, reports even small things)
-  - reading the diff yourself is enough, or say "go through the changes and look for mistakes"
-- Big task: let Claude interview you, write down a specification, implement it in a new session
-- After two failed fixes: `/clear` and a better prompt
-
 ## How do you know it is right? {.smaller}
 
 - Give the agent a **way to check its own work** - and ask for the evidence
@@ -357,6 +349,8 @@ Pitfalls:
   - raw data in `data/` must never show up in a diff
 - A remote (GitLab MFF, GitHub) = backup and sharing with colleagues
 - Large data files do not belong in git → `.gitignore`, keep them on your data storage
+
+# Hands-on: fixing figures in a publication
 
 # GitLab for agents
 
